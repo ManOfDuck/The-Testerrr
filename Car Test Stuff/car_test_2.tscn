@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://dsa34xbiuyr5v"]
 
-[ext_resource type="PackedScene" uid="uid://bap8ap5bgyvwn" path="res://Car Test Stuff/car_test_2.glb" id="1_11m2v"]
+[ext_resource type="PackedScene" uid="uid://bap8ap5bgyvwn" path="res://Car Test Stuff/the_good_test_car.glb" id="1_11m2v"]
 
 [node name="car_test_2" unique_id=1247468361 instance=ExtResource("1_11m2v")]
-center_of_mass_mode = 1
 center_of_mass = Vector3(0, -0.5, -0.65)
 max_steer = 0.5
 engine_power = 100
@@ -11,50 +10,50 @@ engine_power = 100
 [node name="Camera3D" type="Camera3D" parent="." index="0" unique_id=1553234392]
 transform = Transform3D(1, 0, 0, 0, 0.9606798, 0.27765852, 0, -0.27765852, 0.9606798, -3.3173304, 1.8677111, 4.584198)
 
-[node name="AD MT GTABR" parent="." index="3" unique_id=707391148]
+[node name="AD MT GTABR" parent="." index="3" unique_id=258935257]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74405134, 0.8480046, -0.8197688)
 
-[node name="bonnet_dummy_001" parent="." index="8" unique_id=1753662750]
+[node name="bonnet_dummy_001" parent="." index="8" unique_id=2135382595]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7638285, -2.1010556)
 
-[node name="boot_dummy_001" parent="." index="9" unique_id=227589732]
+[node name="boot_dummy_001" parent="." index="9" unique_id=562133675]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14018136, 2.241156)
 
-[node name="bump_front_dummy_001" parent="." index="10" unique_id=1814177388]
+[node name="bump_front_dummy_001" parent="." index="10" unique_id=628444759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7206929, -0.011784375, -3.0287864)
 
-[node name="bump_rear_dummy_001" parent="." index="11" unique_id=788335833]
+[node name="bump_rear_dummy_001" parent="." index="11" unique_id=1109347417]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0053814463, -0.04739307, 2.3001907)
 
-[node name="Caixa" parent="." index="12" unique_id=1289734266]
+[node name="Caixa" parent="." index="12" unique_id=225460036]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70210725, 0.8803612)
 
-[node name="Chassis_001" parent="." index="13" unique_id=1485138167]
+[node name="Chassis_001" parent="." index="13" unique_id=1836911640]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0019715428, 0.02575922)
 
-[node name="door_lf_dummy_001" parent="." index="14" unique_id=1416928975]
+[node name="door_lf_dummy_001" parent="." index="14" unique_id=1819747612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0156529, 0.26653898, -1.7091428)
 
-[node name="door_rf_dummy_001" parent="." index="15" unique_id=1248903716]
+[node name="door_rf_dummy_001" parent="." index="15" unique_id=725900090]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9288821, 0.26653898, -1.7091428)
 
-[node name="Grade Frontal - Farol_001" parent="." index="16" unique_id=903565621]
+[node name="Grade Frontal - Farol_001" parent="." index="16" unique_id=956148169]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35518026, -3.1260953)
 
-[node name="IG3D" parent="." index="17" unique_id=1643720283]
+[node name="IG3D" parent="." index="17" unique_id=559713288]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7472372, 0.7965112, -1.768756)
 
-[node name="Painel_001" parent="." index="18" unique_id=1485328804]
+[node name="Painel_001" parent="." index="18" unique_id=175476223]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0008908808, 0.5962483, -1.5780982)
 
-[node name="porta modulo" parent="." index="19" unique_id=687826700]
+[node name="porta modulo" parent="." index="19" unique_id=330919240]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34188473, -0.31966376)
 
-[node name="Susp D" parent="." index="20" unique_id=1946489919]
+[node name="Susp D" parent="." index="20" unique_id=256107141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.002264619, 0.21348119, -2.365512)
 
-[node name="Susp T" parent="." index="21" unique_id=1995117136]
+[node name="Susp T" parent="." index="21" unique_id=624379800]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008769542, 0.11901075, 1.0737294)
 
-[node name="traseirinha" parent="." index="22" unique_id=1750533322]
+[node name="traseirinha" parent="." index="22" unique_id=501513181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45642477, 1.9939563)

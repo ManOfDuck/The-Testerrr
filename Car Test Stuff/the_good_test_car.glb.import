@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bap8ap5bgyvwn"
-path="res://.godot/imported/car_test_2.glb-b16759ee5331d8a1c733fce33b5f2ed7.scn"
+path="res://.godot/imported/the_good_test_car.glb-8529ff979735ed07cad15c99519e69fe.scn"
 
 [deps]
 
-source_file="res://Car Test Stuff/car_test_2.glb"
-dest_files=["res://.godot/imported/car_test_2.glb-b16759ee5331d8a1c733fce33b5f2ed7.scn"]
+source_file="res://Car Test Stuff/the_good_test_car.glb"
+dest_files=["res://.godot/imported/the_good_test_car.glb-8529ff979735ed07cad15c99519e69fe.scn"]
 
 [params]
 

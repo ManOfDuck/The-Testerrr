@@ -1,10 +1,10 @@
 @tool
 extends EditorScenePostImport
 
-# Set to -INF to leave unchanged
-var target_wheel_x_degrees := -INF
-var target_wheel_y_degrees := 0.0
-var target_wheel_z_degrees := 0.0
+# Set components to -INF to leave unchanged
+var target_wheel_rotation := Vector3(-INF, 0.0, 0.0)
+# Set components to -INF to set to center of wheels
+var center_of_mass_override := Vector3(-INF, -0.5, -INF)
 
 func _post_import(scene: Node) -> Object:
 	# Handle wheels
@@ -24,55 +24,34 @@ func _post_import(scene: Node) -> Object:
 				collision_shape.transform = node.transform
 				scene.move_child(collision_shape, 0)
 				node.queue_free()
-		
-	_setup_wheels(wheels)
+	
+	var wheels_center := _setup_wheels(wheels)
+	if scene is VehicleBody3D:
+		scene.center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
+		var center_of_mass = wheels_center
+		center_of_mass.x = center_of_mass_override.x if center_of_mass_override.x != -INF else center_of_mass.x
+		center_of_mass.y = center_of_mass_override.y if center_of_mass_override.y != -INF else center_of_mass.y
+		center_of_mass.z = center_of_mass_override.z if center_of_mass_override.z != -INF else center_of_mass.z
+		scene.center_of_mass = center_of_mass
+	
 			
 	
 	return scene
 
 
-# TODO: This function is massive and in need of less wet code
-func _setup_wheels(wheels: Array[VehicleWheel3D]) -> void:
+func _setup_wheels(wheels: Array[VehicleWheel3D]) -> Vector3:
 	if wheels.size() != 4:
 		push_warning("There are not 4 wheels here!")
-		return
+		return Vector3.ZERO
 
-	# Align Z
-	wheels.sort_custom(
-		func(wheel1: VehicleWheel3D, wheel2: VehicleWheel3D):
-			return wheel1.position.z < wheel2.position.z
-	)
-	var front_z: float = (wheels[1].position.z + wheels[0].position.z) / 2
-	var back_z: float = (wheels[2].position.z + wheels[3].position.z) / 2
-	wheels[0].position.z = front_z
-	wheels[1].position.z = front_z
-	wheels[2].position.z = back_z
-	wheels[3].position.z = back_z
-	
-	# Find center z
-	var center_z := (front_z + back_z) / 2
-	
-	
 	# Align X
-	wheels.sort_custom(
-		func(wheel1: VehicleWheel3D, wheel2: VehicleWheel3D):
-			return wheel1.position.x < wheel2.position.x
-	)
-	var left_x: float = (wheels[1].position.x + wheels[0].position.x) / 2
-	var right_x: float = (wheels[2].position.x + wheels[3].position.x) / 2
-	wheels[0].position.x = left_x
-	wheels[1].position.x = left_x
-	wheels[2].position.x = right_x
-	wheels[3].position.x = right_x
-	
-	# Find center X, maybe return it so the whole thing can be offset
-	var center_x := (left_x + right_x) / 2
-	
-	var average_y: float = wheels.reduce(
-		func(accum: float, wheel: VehicleWheel3D): return accum + wheel.position.y, 0.0
-	) / wheels.size()
-	
-	wheels.map(func(wheel: VehicleWheel3D): wheel.position.y = average_y)
+	var center_x = _align_values(wheels, ^"position:x", 2)
+	var left_x = wheels[0].position.x
+	# Align Z
+	var center_z = _align_values(wheels, ^"position:z", 2)
+	var front_z = wheels[0].position.z
+	# Align Y
+	var center_y = _align_values(wheels, ^"position:y", 1)
 	
 	for wheel in wheels:
 		# Name and set steering/traction for each wheel
@@ -88,17 +67,17 @@ func _setup_wheels(wheels: Array[VehicleWheel3D]) -> void:
 		for child: Node3D in wheel.get_children():
 			child_transforms.set(child, wheel.transform * child.transform)
 		
-		if target_wheel_x_degrees != -INF:
-			wheel.rotation_degrees.x = target_wheel_x_degrees
-		if target_wheel_y_degrees != -INF:
-			wheel.rotation_degrees.y = target_wheel_y_degrees
-		if target_wheel_z_degrees != -INF:
-			wheel.rotation_degrees.z = target_wheel_z_degrees
+		if target_wheel_rotation.x != -INF:
+			wheel.rotation_degrees.x = target_wheel_rotation.x
+		if target_wheel_rotation.y != -INF:
+			wheel.rotation_degrees.y = target_wheel_rotation.y
+		if target_wheel_rotation.z != -INF:
+			wheel.rotation_degrees.z = target_wheel_rotation.z
 		
 		var inv_wheel_transform := wheel.transform.affine_inverse()
 		for child: Node3D in wheel.get_children():
 			child.transform = inv_wheel_transform * child_transforms[child]
-			child.rotation_degrees.z = target_wheel_z_degrees
+			child.rotation_degrees.z = target_wheel_rotation.z
 		
 		wheel.wheel_roll_influence = 1.0
 		wheel.wheel_rest_length = 0.01
@@ -106,3 +85,51 @@ func _setup_wheels(wheels: Array[VehicleWheel3D]) -> void:
 		wheel.suspension_stiffness = 30
 		wheel.damping_compression = 0.3
 		wheel.damping_relaxation = 0.5
+	return Vector3(center_x, center_y, center_z)
+
+
+func _align_values(objects: Array[Variant], property: NodePath, sections: int) -> Variant:
+	objects.sort_custom(
+		func(object1: Variant, object2: Variant):
+			return object1.get_indexed(property) < object2.get_indexed(property)
+	)
+	
+	var section_values := []
+	@warning_ignore("integer_division")
+	var objects_per_section := objects.size()/sections
+	for section in range(sections):
+		
+		var objects_in_section := []
+		for object_index in range(section * objects_per_section, (section + 1) * objects_per_section):
+			if object_index < objects.size():
+				objects_in_section.append(objects[object_index])
+		if objects_in_section.size() == 0:
+			continue
+		
+		var average_value = _get_average_property_value(objects_in_section, property)
+		
+		for object in objects_in_section:
+			object.set_indexed(property, average_value)
+		section_values.append(average_value)
+	
+	return _get_average_value(section_values)
+
+
+func _get_average_value(values: Array[Variant]) -> Variant:
+	var total_value: Variant = values.reduce(
+		func(accum, value): return accum + value, 0
+	)
+	if values.size() == 0:
+		push_warning("_get_average_value() called with array of length 0!")
+		return 0
+	return total_value / values.size()
+
+
+func _get_average_property_value(objects: Array[Variant], property: NodePath) -> Variant:
+	var total_value: Variant = objects.reduce(
+		func(accum, object): return accum + object.get_indexed(property), 0
+	)
+	if objects.size() == 0:
+		push_warning("_get_average_property_value() called with array of length 0!")
+		return 0
+	return total_value / objects.size()

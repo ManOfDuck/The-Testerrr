@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cui7et6ysremm"]
+
+[ext_resource type="PackedScene" uid="uid://2vc01oepf38r" path="res://Car Test Stuff/car_test.glb" id="1_8kd7m"]
+[ext_resource type="Script" uid="uid://clqjr5wros08u" path="res://Car Test Stuff/basic_vehicle_script.gd" id="2_8pktx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7t30c"]
+size = Vector3(1, 0.48840332, 5.2289124)
+
+[node name="car_test" unique_id=1583848013 instance=ExtResource("1_8kd7m")]
+
+[node name="F250_001" parent="." index="0" unique_id=313062182]
+script = ExtResource("2_8pktx")
+
+[node name="Camera3D" type="Camera3D" parent="F250_001" index="22" unique_id=37807740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1649816, 3.8785005)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="F250_001" index="23" unique_id=70954054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25579834, -1.0666351)
+shape = SubResource("BoxShape3D_7t30c")

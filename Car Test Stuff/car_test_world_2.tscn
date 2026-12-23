@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dfhi3nkhhbp2p"]
+
+[ext_resource type="PackedScene" uid="uid://dsa34xbiuyr5v" path="res://Car Test Stuff/car_test_2.tscn" id="1_c1l22"]
+[ext_resource type="Material" uid="uid://c4fydwxe3s20p" path="res://Materials/Prototype.tres" id="2_n8y5w"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_c1l22"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_n8y5w"]
+sky_material = SubResource("ProceduralSkyMaterial_c1l22")
+
+[sub_resource type="Environment" id="Environment_ops7p"]
+background_mode = 2
+sky = SubResource("Sky_n8y5w")
+glow_enabled = true
+
+[node name="CarTestWorld2" type="Node3D" unique_id=1960594086]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1987559761]
+environment = SubResource("Environment_ops7p")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1294888620]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="car_test_2" parent="." unique_id=1247468361 instance=ExtResource("1_c1l22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8949803, 1.6484499, 0.21652317)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2101614770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.4101446)
+use_collision = true
+size = Vector3(1000, 1, 1000)
+material = ExtResource("2_n8y5w")

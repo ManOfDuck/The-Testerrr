@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://bjnestswk2xwd"]
+
+[ext_resource type="Script" uid="uid://bmefj30rpl3sg" path="res://card_container.gd" id="1_h07f6"]
+[ext_resource type="Script" uid="uid://csilwy3riq0bo" path="res://card.gd" id="1_m5mso"]
+[ext_resource type="Shader" uid="uid://ctmnq8u3gor62" path="res://chroma key.gdshader" id="1_u78jb"]
+[ext_resource type="VideoStream" uid="uid://d17j5jpw8t5qp" path="res://118070-713887587.ogv" id="2_p1jwn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7t30c"]
+bg_color = Color(0.8827445, 0.48169577, 7.70092e-07, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s6mhs"]
+bg_color = Color(0, 0.69614494, 0.6158986, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m5mso"]
+bg_color = Color(0.99999994, 0.08894231, 0.8467285, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h07f6"]
+bg_color = Color(4.813075e-08, 0.72952044, 0.11591723, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4uo3y"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7t30c"]
+shader = ExtResource("1_u78jb")
+shader_parameter/key_color = Color(0, 1, 0, 1)
+shader_parameter/similarity = 0.4
+shader_parameter/smoothness = 0.08
+shader_parameter/spill = 0.1
+
+[node name="Control" type="Control" unique_id=717518725]
+custom_minimum_size = Vector2(-12.295, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1539264061]
+custom_minimum_size = Vector2(500, 150)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -40.0
+offset_right = 250.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer" unique_id=323976557]
+layout_mode = 2
+theme_override_constants/separation = 11
+script = ExtResource("1_h07f6")
+
+[node name="Panel" type="Panel" parent="ScrollContainer/HBoxContainer" unique_id=1844030990]
+custom_minimum_size = Vector2(100, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_7t30c")
+script = ExtResource("1_m5mso")
+
+[node name="Panel2" type="Panel" parent="ScrollContainer/HBoxContainer" unique_id=1247370435]
+custom_minimum_size = Vector2(100, 150)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s6mhs")
+script = ExtResource("1_m5mso")
+
+[node name="Panel3" type="Panel" parent="ScrollContainer/HBoxContainer" unique_id=1974971924]
+custom_minimum_size = Vector2(100, 150)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_m5mso")
+script = ExtResource("1_m5mso")
+
+[node name="Panel4" type="Panel" parent="ScrollContainer/HBoxContainer" unique_id=423751465]
+custom_minimum_size = Vector2(100, 150)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_h07f6")
+script = ExtResource("1_m5mso")
+
+[node name="Drop_Spacer" type="Panel" parent="ScrollContainer/HBoxContainer" unique_id=981720145]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(100, 150)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4uo3y")
+script = ExtResource("1_m5mso")
+metadata/_custom_type_script = "uid://csilwy3riq0bo"
+
+[node name="Container" type="Container" parent="." unique_id=149777150]
+clip_contents = true
+layout_mode = 0
+offset_right = 427.0
+offset_bottom = 133.0
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="Container" unique_id=1783245739]
+material = SubResource("ShaderMaterial_7t30c")
+clip_contents = true
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.5, 0.5)
+offset_transform_pivot_ratio = Vector2(0, 0)
+stream = ExtResource("2_p1jwn")
+autoplay = true
+loop = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1524807378]

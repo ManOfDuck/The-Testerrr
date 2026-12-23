@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bmmgckovav4pn"]
+
+[ext_resource type="Texture2D" uid="uid://bdtwrv1cqxqfr" path="res://Shiny Sprite/tiles_with_normals.tres" id="1_iyngi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0rpl"]
+atlas = ExtResource("1_iyngi")
+region = Rect2(16.389503, 151.45795, 17.686852, 18.439484)
+
+[sub_resource type="Gradient" id="Gradient_kgt13"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7t30c"]
+gradient = SubResource("Gradient_kgt13")
+fill = 1
+fill_from = Vector2(0.4814815, 0.4814815)
+fill_to = Vector2(1, 1)
+
+[node name="Shiny" type="Sprite2D" unique_id=670900258]
+texture = SubResource("AtlasTexture_p0rpl")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=2027416369]
+position = Vector2(20, 7)
+texture = SubResource("GradientTexture2D_7t30c")

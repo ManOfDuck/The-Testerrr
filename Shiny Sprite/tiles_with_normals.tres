@@ -1,0 +1,6 @@
+[gd_resource type="CanvasTexture" format=3 uid="uid://bdtwrv1cqxqfr"]
+
+[ext_resource type="Texture2D" uid="uid://bgf84ot40elif" path="res://Shiny Sprite/download (2).png" id="2_xtwce"]
+
+[resource]
+normal_texture = ExtResource("2_xtwce")

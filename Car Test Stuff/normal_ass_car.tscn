@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://bjgkv82m1ufhf"]
+
+[ext_resource type="Script" uid="uid://clqjr5wros08u" path="res://Car Test Stuff/basic_vehicle_script.gd" id="1_ehkcv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f1uew"]
+size = Vector3(1.5383453, 1.0811385, 3.867857)
+
+[node name="NormalAssCar" type="VehicleBody3D" unique_id=1984483953]
+center_of_mass_mode = 1
+script = ExtResource("1_ehkcv")
+max_steer = 0.4
+engine_power = 90
+
+[node name="VehicleWheel3D" type="VehicleWheel3D" parent="." unique_id=764020520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.42571914, -2.4)
+use_as_traction = true
+wheel_roll_influence = 0.9
+wheel_friction_slip = 1.0
+suspension_stiffness = 50.0
+damping_compression = 0.3
+damping_relaxation = 0.5
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="VehicleWheel3D" unique_id=321245966]
+transform = Transform3D(-0.0008742213, -0.9999996, 0, 0.9999996, -0.0008742213, 0, 0, 0, 1, 0.01624316, -0.023312127, 0)
+height = 0.49743652
+
+[node name="VehicleWheel3D2" type="VehicleWheel3D" parent="." unique_id=77109956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.42571914, -2.4)
+use_as_traction = true
+wheel_roll_influence = 0.9
+wheel_friction_slip = 1.0
+suspension_stiffness = 50.0
+damping_compression = 0.3
+damping_relaxation = 0.5
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="VehicleWheel3D2" unique_id=1589351027]
+transform = Transform3D(-0.0008742213, -0.9999996, 0, 0.9999996, -0.0008742213, 0, 0, 0, 1, 0.01624316, -0.023312127, 0)
+height = 0.49743652
+
+[node name="VehicleWheel3D3" type="VehicleWheel3D" parent="." unique_id=234571230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.42584127, 1.2)
+use_as_traction = true
+use_as_steering = true
+wheel_roll_influence = 0.9
+wheel_friction_slip = 1.0
+suspension_stiffness = 50.0
+damping_compression = 0.3
+damping_relaxation = 0.5
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="VehicleWheel3D3" unique_id=429937431]
+transform = Transform3D(-0.0008742213, -0.9999996, 0, 0.9999996, -0.0008742213, 0, 0, 0, 1, 0.01624316, -0.023312127, 0)
+height = 0.49743652
+
+[node name="VehicleWheel3D4" type="VehicleWheel3D" parent="." unique_id=1302746283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.42584127, 1.2)
+use_as_traction = true
+use_as_steering = true
+wheel_roll_influence = 0.9
+wheel_friction_slip = 1.0
+suspension_stiffness = 50.0
+damping_compression = 0.3
+damping_relaxation = 0.5
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="VehicleWheel3D4" unique_id=419257724]
+transform = Transform3D(-0.0008742213, -0.9999996, 0, 0.9999996, -0.0008742213, 0, 0, 0, 1, 0.01624316, -0.023312127, 0)
+height = 0.49743652
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1634191817]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.078139484, 1.0018413, -0.46077716)
+size = Vector3(2.4118347, 0.94281006, 4.325531)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1695706251]
+transform = Transform3D(-0.9978354, 0.018259078, -0.063175164, 0, 0.9606798, 0.2776586, 0.065760896, 0.2770576, -0.95860034, 2.140057, 3.3022494, -4.7177343)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=396658673]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.12611032, 1.0989134, -0.8262913)
+shape = SubResource("BoxShape3D_f1uew")
